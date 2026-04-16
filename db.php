@@ -48,6 +48,22 @@ try {
     $pdo = new PDO($dsn, $username, $password, $options);
     ensure_database_schema($pdo);
 } catch (PDOException $exception) {
+    error_log(
+        sprintf(
+            '[DB_CONNECTION_ERROR] %s | host=%s port=%s db=%s user=%s',
+            $exception->getMessage(),
+            $host,
+            $port,
+            $database,
+            $username
+        )
+    );
+
     http_response_code(500);
+
+    if (getenv('SHOW_DB_ERROR') === '1') {
+        die('Database connection failed: ' . $exception->getMessage());
+    }
+
     die('Database connection failed. Verify DB env values or import database.sql for local setup.');
 }
