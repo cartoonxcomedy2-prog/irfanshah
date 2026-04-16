@@ -22,6 +22,12 @@ Collect these values:
 - `DB_USER`
 - `DB_PASS`
 
+For your current cPanel naming, use:
+- `DB_NAME=azlantra_youth_affair`
+- `DB_USER=azlantra_irfanuser` (or your actual created full user name)
+- SQL import file for phpMyAdmin: `database_azlantra_youth_affair.sql`
+- Ready env template: `render_env_azlantra.txt`
+
 ## 3) Create Render Web Service
 1. Go to Render dashboard.
 2. Click `New +` -> `Web Service`.
@@ -34,11 +40,11 @@ Collect these values:
 
 ## 4) Add Environment Variables in Render
 Add these in service settings:
-- `DB_HOST`
-- `DB_PORT`
-- `DB_NAME`
-- `DB_USER`
-- `DB_PASS`
+- `DB_HOST` (your cPanel MySQL host)
+- `DB_PORT=3306`
+- `DB_NAME=azlantra_youth_affair`
+- `DB_USER=azlantra_irfanuser` (or your actual full user)
+- `DB_PASS` (same password you set for DB user in cPanel)
 - `DEFAULT_ADMIN_PASSWORD` (set your own secure admin password)
 
 Optional:
