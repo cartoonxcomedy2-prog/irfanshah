@@ -7,12 +7,22 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 
 require_once __DIR__ . '/includes/schema.php';
 
-$host = getenv('DB_HOST') ?: 'localhost';
-$database = getenv('DB_NAME') ?: 'azlantra_youth_affair';
-$username = getenv('DB_USER') ?: 'azlantra_irfanuser';
-$password = getenv('DB_PASS') !== false ? (string) getenv('DB_PASS') : '';
-$port = getenv('DB_PORT') ?: '3306';
-$charset = getenv('DB_CHARSET') ?: 'utf8mb4';
+$host = 'localhost';
+$database = 'azlantra_youth_affair';
+$username = 'azlantra_irfanuser';
+$password = 'CHANGE_THIS_DB_PASSWORD';
+$port = '3306';
+$charset = 'utf8mb4';
+
+$host = getenv('DB_HOST') ?: $host;
+$database = getenv('DB_NAME') ?: $database;
+$username = getenv('DB_USER') ?: $username;
+$envPassword = getenv('DB_PASS');
+if ($envPassword !== false && $envPassword !== '') {
+    $password = (string) $envPassword;
+}
+$port = getenv('DB_PORT') ?: $port;
+$charset = getenv('DB_CHARSET') ?: $charset;
 
 $dsn = "mysql:host={$host};port={$port};dbname={$database};charset={$charset}";
 
